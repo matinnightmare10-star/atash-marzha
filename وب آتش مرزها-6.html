@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>آتش مرزها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    .chan-stack{display:flex;flex-direction:column;gap:12px}
+.chan-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(155deg,rgba(18,48,68,.95),rgba(9,24,38,.98));border:1px solid rgba(255,255,255,.22);box-shadow:0 16px 34px rgba(0,0,0,.42)}
+.chan-left{display:flex;align-items:center;gap:14px}
+.chan-ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 24px rgba(0,0,0,.38)}
+.chan-ico.tg{background:linear-gradient(135deg,#38bdf8,#2563eb 55%,#7c3aed)}
+.chan-ico.rb{background:linear-gradient(135deg,#34d399,#0d9488 60%,#0f766e)}
+.chan-meta{display:flex;flex-direction:column;gap:3px;text-align:right}
+.chan-title{font-size:1.05rem;font-weight:900;color:#fff}
+.chan-handle{font-size:.86rem;font-weight:700;color:#b8d8ea;direction:ltr;text-align:right}
+.chan-arrow{font-size:1.25rem;color:#cbd5e1;font-weight:700}
+
+    :root { --text: #ffffff; --muted: #d8effc; --nav-h: 82px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif; color: var(--text); min-height: 100dvh;
+      padding-bottom: calc(var(--nav-h) + 36px); overflow-x: hidden;
+      background:
+        radial-gradient(1200px 520px at 78% -4%, rgba(254, 240, 138, 0.24), transparent 58%),
+        radial-gradient(960px 540px at 14% 12%, rgba(56, 189, 248, 0.42), transparent 62%),
+        linear-gradient(180deg, #0b2942 0%, #134663 34%, #1a5c6b 62%, #0c2b29 88%, #071918 100%);
+    }
+    #fx3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .tex {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.12;
+      background-image: radial-gradient(rgba(255,255,255,0.28) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(90deg, rgba(8,31,48,0.96), rgba(16,56,74,0.96));
+      border-bottom: 1px solid rgba(255,255,255,0.24);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.52);
+    }
+    .topbar-inner { max-width: 720px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { text-decoration: none; color: #fff; }
+    .brand-title { font-family: "Lalezar", sans-serif; font-size: 1.62rem; line-height: 1; background: linear-gradient(90deg,#fff,#7dd3fc 55%,#fde047); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-sub { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; color: #a7f3d0; margin-top: 2px; }
+    .top-cta {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
+      text-decoration: none; color: #fff; font-size: 0.84rem; font-weight: 900; white-space: nowrap;
+      background: linear-gradient(135deg,#fb7185,#e11d48 55%,#9f1239);
+      box-shadow: 0 0 24px rgba(244,63,94,0.5), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .lights { display: flex; justify-content: space-around; padding: 0 12px 6px; background: #071c2c; }
+    .bulb { width: 8px; height: 8px; border-radius: 50%; animation: glow 2s ease-in-out infinite; }
+    .bulb:nth-child(4n+1) { background: #fb7185; color: #fb7185; }
+    .bulb:nth-child(4n+2) { background: #34d399; color: #34d399; animation-delay: .35s; }
+    .bulb:nth-child(4n+3) { background: #fde047; color: #fde047; animation-delay: .7s; }
+    .bulb:nth-child(4n)   { background: #38bdf8; color: #38bdf8; animation-delay: 1.05s; }
+    @keyframes glow { 0%,100% { opacity: .65; box-shadow: 0 0 6px currentColor; } 50% { opacity: 1; box-shadow: 0 0 16px currentColor, 0 0 26px currentColor; } }
+  </style>
+</head>
+<body>
+  <style>
+    .wrap { position: relative; z-index: 5; max-width: 720px; margin: 0 auto; padding: 22px 16px 0; display: flex; flex-direction: column; gap: 26px; }
+    .hero {
+      position: relative; border-radius: 28px; padding: 34px 20px 26px; text-align: center; overflow: hidden;
+      background:
+        radial-gradient(660px 300px at 50% 0%, rgba(56,189,248,0.42), transparent 70%),
+        radial-gradient(480px 260px at 15% 100%, rgba(52,211,153,0.24), transparent 70%),
+        linear-gradient(160deg, rgba(16,52,78,0.94), rgba(9,24,42,0.98));
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 28px 66px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.48);
+    }
+    .badge { display: inline-flex; padding: 6px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #fef08a; background: rgba(251,191,36,0.22); border: 1px solid rgba(253,224,71,0.52); margin-bottom: 14px; }
+    .hero h1 { font-family: "Lalezar", sans-serif; font-size: clamp(2.8rem,10vw,4rem); line-height: 1.05; background: linear-gradient(180deg,#fff 10%,#bae6fd 62%,#fde68a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+    .hero p { color: #e8f5fc; font-size: 0.98rem; line-height: 1.9; max-width: 540px; margin: 0 auto 24px; }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 15px 16px; border-radius: 18px; text-decoration: none; font-weight: 900; box-shadow: 0 16px 36px rgba(0,0,0,0.46), inset 0 1px 0 rgba(255,255,255,0.54); }
+    .btn-play { color: #04241c; background: linear-gradient(135deg,#99f6e4,#14b8a6 52%,#0f766e); }
+    .btn-myket { color: #fff; background: linear-gradient(135deg,#fda4af,#e11d48 52%,#9f1239); }
+    .btn-col { display: flex; flex-direction: column; align-items: flex-start; text-align: right; }
+    .btn-t { font-size: 1rem; line-height: 1.15; }
+    .btn-s { font-size: 0.72rem; opacity: 0.92; margin-top: 2px; }
+    .sec-title { display: flex; align-items: center; gap: 10px; font-family: "Lalezar", sans-serif; font-size: 1.48rem; margin-bottom: 12px; }
+    .sec-bar { width: 6px; height: 24px; border-radius: 99px; background: linear-gradient(180deg,#38bdf8,#34d399,#fbbf24); }
+    .box {
+      border-radius: 24px; padding: 20px;
+      background: radial-gradient(420px 160px at 90% 0%, rgba(56,189,248,0.18), transparent 70%), linear-gradient(160deg, rgba(16,49,72,0.95), rgba(9,24,40,0.98));
+      border: 1px solid rgba(255,255,255,0.24); box-shadow: 0 20px 46px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .about-top { display: flex; align-items: flex-start; gap: 14px; }
+    .sticker { width: 68px; height: 68px; border-radius: 22px; flex-shrink: 0; display: grid; place-items: center; background: linear-gradient(145deg,#fef08a,#f59e0b 55%,#e11d48); box-shadow: 0 14px 30px rgba(245,158,11,0.48), inset 0 1px 0 rgba(255,255,255,0.75); color: #170d00; }
+    .box p { color: #eef8fd; font-size: 0.95rem; line-height: 2; }
+    .box p + p { margin-top: 10px; color: #c7e1f0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .tag { padding: 6px 12px; border-radius: 11px; font-size: 0.8rem; font-weight: 800; color: #cffafe; background: rgba(34,211,238,0.18); border: 1px solid rgba(103,232,249,0.4); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feat { border-radius: 22px; padding: 18px; background: linear-gradient(160deg, rgba(18,54,78,0.96), rgba(9,25,42,0.99)); border: 1px solid rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); }
+    .ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.56); }
+    .i-teal { background: linear-gradient(135deg,#5eead4,#0d9488); color: #03211d; }
+    .i-rose { background: linear-gradient(135deg,#fda4af,#e11d48); color: #fff; }
+    .i-gold { background: linear-gradient(135deg,#fef08a,#d97706); color: #1f1300; }
+    .i-vio  { background: linear-gradient(135deg,#d8b4fe,#7e22ce); color: #fff; }
+    .feat h3 { font-size: 1rem; margin-bottom: 5px; }
+    .feat p { color: var(--muted); font-size: 0.85rem; line-height: 1.78; }
+    .shop { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 24px; background: radial-gradient(400px 180px at 100% 0%, rgba(251,191,36,0.36), transparent 70%), linear-gradient(160deg, rgba(28,58,76,0.96), rgba(11,26,39,0.99)); border: 1px solid rgba(253,224,71,0.48); }
+    .pill-soon { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 900; color: #fef08a; background: rgba(251,191,36,0.25); border: 1px solid rgba(253,224,71,0.5); margin-bottom: 6px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .tab-btn { padding: 10px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: var(--muted); font-family: inherit; font-weight: 900; cursor: pointer; }
+    .tab-btn.active { color: #05221d; background: linear-gradient(135deg,#67e8f9,#2dd4bf); border-color: transparent; }
+    .acc-card { margin-top: 12px; padding: 14px; border-radius: 18px; background: rgba(6,18,32,0.86); border: 1px solid rgba(103,232,249,0.3); display: flex; flex-direction: column; gap: 10px; }
+    .acc-badge { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; color: #fde68a; }
+    .code-pill { padding: 4px 10px; border-radius: 999px; background: rgba(20,184,166,0.24); border: 1px solid rgba(94,234,212,0.5); color: #99f6e4; font-family: monospace; }
+    .ticket-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .ticket-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .inp, .txt { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22); background: rgba(7,19,32,0.94); color: #fff; font-family: inherit; font-size: 0.88rem; }
+    .txt { min-height: 88px; resize: vertical; }
+    .err-msg { color: #fda4af; font-size: 0.8rem; font-weight: 800; min-height: 20px; }
+    .send-btn, .ghost-btn, .mini-btn { border: 0; border-radius: 14px; font-family: inherit; font-weight: 900; cursor: pointer; }
+    .send-btn { padding: 12px 16px; color: #05221d; background: linear-gradient(135deg,#67e8f9,#14b8a6); box-shadow: 0 10px 24px rgba(20,184,166,0.36); }
+    .ghost-btn { padding: 10px 14px; color: #fde68a; background: rgba(251,191,36,0.14); border: 1px solid rgba(253,224,71,0.36); font-size: 0.82rem; }
+    .mini-btn { padding: 7px 11px; font-size: 0.76rem; color: #fff; background: rgba(255,255,255,0.14); }
+    .ticket-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .ticket-item {
+      padding: 13px 15px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15,43,68,0.94), rgba(10,27,45,0.98));
+      border: 1px solid rgba(125,211,252,0.34); border-right: 4px solid #38bdf8;
+      font-size: 0.85rem;
+    }
+    .ticket-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .ticket-user { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .reply-box {
+      margin-top: 10px; padding: 11px 13px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(254,240,138,0.16), rgba(16,185,129,0.22));
+      border: 1px solid rgba(253,224,71,0.52); border-right: 4px solid #fde047;
+      color: #fffbeb; font-size: 0.84rem; line-height: 1.78;
+    }
+    .reply-title { display: flex; align-items: center; gap: 6px; font-weight: 900; color: #fde047; margin-bottom: 4px; font-size: 0.78rem; }
+    .staff-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .staff-panel { margin-top: 14px; padding: 16px; border-radius: 18px; background: rgba(6,16,28,0.96); border: 1px solid rgba(253,224,71,0.4); }
+    .audit-box { margin-top: 14px; padding: 12px; border-radius: 15px; background: rgba(168,85,247,0.14); border: 1px solid rgba(216,180,254,0.35); }
+    .modal-bg { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(3,10,18,0.82); }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; border-radius: 22px; padding: 20px; background: #0d2236; border: 1px solid rgba(255,255,255,0.24); display: flex; flex-direction: column; gap: 10px; }
+    .foot { text-align: center; color: var(--muted); font-size: 0.88rem; padding-top: 6px; }
+    .foot strong { color: #fde68a; font-family: "Lalezar", sans-serif; font-weight: 400; font-size: 1.08rem; }
+    .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; height: var(--nav-h); background: linear-gradient(90deg,rgba(8,31,48,0.98),rgba(16,56,74,0.98)); border-top: 1px solid rgba(255,255,255,0.24); padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -14px 34px rgba(0,0,0,0.62); }
+    .nav-in { max-width: 720px; height: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+    .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: var(--muted); font-size: 0.74rem; font-weight: 800; border-radius: 16px; }
+    .nav .n-ico { width: 34px; height: 28px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,0.1); }
+    .nav a.active { color: #fff; background: linear-gradient(135deg,rgba(56,189,248,0.34),rgba(251,191,36,0.28)); border: 1px solid rgba(253,224,71,0.58); }
+    .nav a.active .n-ico { background: linear-gradient(135deg,#fde047,#f43f5e); color: #120918; }
+    @media (max-width: 560px) { .cta-row, .grid, .ticket-row, .tabs { grid-template-columns: 1fr; } .shop { flex-direction: column; align-items: flex-start; } .about-top { flex-direction: column; align-items: center; text-align: center; } }
+  </style>
+  <canvas id="fx3d" aria-hidden="true"></canvas>
+  <div class="tex" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <div class="brand-title">آتش مرزها</div>
+        <div class="brand-sub">ATASH MARZHA</div>
+      </a>
+      <a class="top-cta" href="https://myket.ir/app/ir.nightmare.atashmarzha" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="rgba(255,255,255,0.22)"/>
+          <path d="M6 16.5V7.5L12 12l6-4.5v9" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        دریافت از مایکت
+      </a>
+    </div>
+    <div class="lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="hero">
+      <div class="badge">فصل زمستان • آپدیت اشکانیان</div>
+      <h1>آتش مرزها</h1>
+      <p>فرماندهی قلمرو، مذاکره و دیپلماسی، مدیریت اقتصاد و دفاع مرزی در یک میدان نبرد استراتژیک.</p>
+      <div class="cta-row">
+        <a class="btn btn-play" href="%D8%A2%D8%AA%D8%B4%20%D9%85%D8%B1%D8%B2%D9%87%D8%A7.html">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#04241c"><path d="M7 5l13 7-13 7V5z"/></svg>
+          <span class="btn-col"><span class="btn-t">شروع بازی</span><span class="btn-s">اجرای فوری در مرورگر</span></span>
+        </a>
+        <a class="btn btn-myket" href="https://myket.ir/app/ir.nightmare.atashmarzha" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="rgba(255,255,255,0.25)"/>
+            <path d="M6.5 16.5V7.5L12 11.8l5.5-4.3v9" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-col"><span class="btn-t">دریافت از مایکت</span><span class="btn-s">نسخه اندروید</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-title"><span class="sec-bar"></span>درباره بازی</div>
+      <div class="box">
+        <div class="about-top">
+          <div class="sticker" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5.5v6c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5v-6L12 2z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6L12 7z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <p>در <strong>آتش مرزها</strong> وارد یک میدان نبرد استراتژیک و واقعی می‌شوید؛ جایی که هر تصمیم نظامی، اقتصادی و دیپلماتیک مستقیماً سرنوشت کشور و مرزهایتان را رقم می‌زند. از انتخاب کشور و بستن پیمان‌های عدم تجاوز و اتحاد گرفته تا کنترل تنش با همسایگان و مدیریت نوبت‌ها، همه چیز زیر فرمان شماست.</p>
+            <p>در کنار اقتصاد و خزانه، باید سامانه‌های پدافند و توان موشکی خود را هوشمندانه بچینید و در سناریوهای متنوع — از دوران مدرن تا بخش قدیم اشکانیان — از تمامیت ارضی دفاع کنید و قدرت منطقه شوید.</p>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">نوبتی و آفلاین</span>
+          <span class="tag">دیپلماسی پایدار</span>
+          <span class="tag">دوران اشکانیان</span>
+          <span class="tag">دفاع موشکی</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-title"><span class="sec-bar"></span>امکانات</div>
+      <div class="grid">
+        <article class="feat">
+          <div class="ico i-teal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3.5v5.5c0 4.6-3.2 8.2-8 9.5-4.8-1.3-8-4.9-8-9.5V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>دیپلماسی و پیمان‌ها</h3>
+          <p>حفظ روابط، اتحاد نظامی و پیمان‌ها بین نوبت‌ها.</p>
+        </article>
+        <article class="feat">
+          <div class="ico i-rose"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l5 10h-3v8h-4v-8H7l5-10z"/></svg></div>
+          <h3>موشکی و پدافند</h3>
+          <p>چیدمان دفاع مرزی و حمله هدفمند در برابر تهدیدها.</p>
+        </article>
+        <article class="feat">
+          <div class="ico i-gold"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 12h6"/></svg></div>
+          <h3>اقتصاد و خزانه</h3>
+          <p>مدیریت درآمد، بودجه و جوایز درون‌بازی.</p>
+        </article>
+        <article class="feat">
+          <div class="ico i-vio"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.6 5.4L20 9.2l-4 3.9.9 5.5L12 16l-4.9 2.6.9-5.5-4-3.9 5.4-.8L12 3z"/></svg></div>
+          <h3>بخش قدیم اشکانیان</h3>
+          <p>سناریوی تاریخی و نبردهای کلاسیک.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="sec-title"><span class="sec-bar"></span>فروشگاه سکه</div>
+      <div class="shop">
+        <div class="ico i-gold" style="width:60px;height:60px;margin:0;flex-shrink:0;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1.5 9h-11L5 10z"/><path d="M4 7h16v3H4V7z"/></svg>
+        </div>
+        <div>
+          <span class="pill-soon">به‌زودی</span>
+          <h3>خرید سکه و پک‌های ویژه</h3>
+          <p>امکان خرید سکه و تقویت خزانه در آپدیت بعدی اضافه می‌شود.</p>
+        </div>
+      </div>
+    </section>
+    <section id="channels">
+      <div class="sec-title"><span class="sec-bar"></span>کانال‌های رسمی</div>
+      <div class="chan-stack">
+        <a class="chan-card" href="https://t.me/AtashMarzha" target="_blank" rel="noopener noreferrer">
+          <div class="chan-left">
+            <div class="chan-ico tg" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+                <path d="M21.2 4.3c.4-.2.9.2.7.7l-3.1 14.6c-.1.5-.7.7-1.1.4l-4.3-3.2-2.1 2c-.3.3-.8.1-.9-.3l-.6-4.1-6.2-2.4c-.5-.2-.5-.9 0-1.1L21.2 4.3zm-3.1 3.5-9.8 6.1.4 3 1.8-1.7 5.7 4.2 1.9-10.8z"/>
+              </svg>
+            </div>
+            <div class="chan-meta">
+              <span class="chan-title">تلگرام رسمی</span>
+              <span class="chan-handle">@AtashMarzha</span>
+            </div>
+          </div>
+          <span class="chan-arrow" aria-hidden="true">←</span>
+        </a>
+
+        <a class="chan-card" href="https://rubika.ir/AtashMarzha" target="_blank" rel="noopener noreferrer">
+          <div class="chan-left">
+            <div class="chan-ico rb" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="5" width="24" height="22" rx="7" stroke="#fff" stroke-width="2.6"/>
+                <path d="M11.5 11.5h6.2c2.2 0 3.6 1.2 3.6 3.1 0 1.5-.8 2.5-2.2 2.9l2.6 3.5h-3.1l-2.2-3.2h-2.7V21h-2.6V11.5zm2.6 2.2v3.1h3.3c.9 0 1.5-.5 1.5-1.5s-.6-1.6-1.5-1.6h-3.3z" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="chan-meta">
+              <span class="chan-title">روبیکا رسمی</span>
+              <span class="chan-handle">@AtashMarzha</span>
+            </div>
+          </div>
+          <span class="chan-arrow" aria-hidden="true">←</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="sec-title"><span class="sec-bar"></span>حساب کاربری و پشتیبانی وب</div>
+      <div class="box">
+        <div id="authBox">
+          <div class="tabs">
+            <button class="tab-btn active" type="button" id="tabRegister">ثبت‌نام حساب جدید</button>
+            <button class="tab-btn" type="button" id="tabLogin">ورود به حساب</button>
+          </div>
+          <form class="ticket-form" id="accForm" novalidate>
+            <input class="inp" id="accName" type="text" placeholder="نام یکتا (حداقل ۳ کلمه، فارسی یا انگلیسی)" required />
+            <input class="inp" id="accPass" type="password" placeholder="رمز عبور" required />
+            <div class="err-msg" id="accErr"></div>
+            <button class="send-btn" type="submit" id="accSubmit">ساخت حساب و دریافت کد خودکار</button>
+          </form>
+        </div>
+
+        <div class="acc-card" id="sessionBox" style="display:none;">
+          <div class="acc-badge">
+            <span>پلیر: <strong id="sessName"></strong></span>
+            <span class="code-pill" id="sessCode"></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="mini-btn" type="button" id="copyCodeBtn">کپی کد</button>
+            <button class="mini-btn" type="button" id="logoutPlayerBtn">خروج از حساب</button>
+          </div>
+        </div>
+
+        <form class="ticket-form" id="ticketForm" novalidate>
+          <div class="ticket-row">
+            <input class="inp" id="tRef" type="text" placeholder="نام یا کد پلیر (مثلاً AM-7F3K)" required />
+            <select class="inp" id="tCat">
+              <option value="گزارش باگ">گزارش باگ</option>
+              <option value="سکه و فروشگاه">سکه و فروشگاه</option>
+              <option value="پیشنهاد آپدیت">پیشنهاد آپدیت</option>
+            </select>
+          </div>
+          <textarea class="txt" id="tMsg" placeholder="متن تیکت خود را بنویس..." required></textarea>
+          <div class="err-msg" id="tErr"></div>
+          <button class="send-btn" type="submit">ارسال تیکت خصوصی</button>
+        </form>
+
+        <div class="ticket-list" id="ticketList"></div>
+
+        <div class="staff-bar">
+          <button class="ghost-btn" type="button" id="openAdminBtn">ورود پنل ادمین</button>
+          <button class="ghost-btn" type="button" id="openOwnerBtn">ورود پنل مالک</button>
+          <button class="mini-btn" type="button" id="logoutStaffBtn" style="display:none;">خروج از پنل</button>
+        </div>
+        <div class="staff-panel" id="staffPanel" style="display:none;"></div>
+      </div>
+    </section>
+
+    <footer class="foot">آتش مرزها • ساخته شده توسط <strong>متین نایت‌میر</strong></footer>
+  </main>
+
+  <div class="modal-bg" id="authModal" aria-hidden="true">
+    <form class="modal-card" id="staffAuthForm">
+      <div style="font-weight:900;font-size:1.05rem;" id="staffTitle">ورود به پنل</div>
+      <input class="inp" id="staffNameInp" type="text" placeholder="نام ادمین (برای ثبت گزارش در پنل مالک)" />
+      <input class="inp" id="staffPassInp" type="password" placeholder="رمز ورود" required />
+      <div class="err-msg" id="staffErr"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="send-btn" type="submit" style="flex:1;">ورود</button>
+        <button class="mini-btn" type="button" id="closeStaffBtn">بستن</button>
+      </div>
+    </form>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="active" href="#home"><span class="n-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 11l9-8 9 8v9h-6v-6H9v6H3v-9z"/></svg></span><span>خانه</span></a>
+      <a href="#about"><span class="n-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2l8 4v6c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6l8-4z"/></svg></span><span>درباره</span></a>
+      <a href="#features"><span class="n-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3l2.8 5.8L21 9.7l-4.5 4.3 1.1 6.2L12 17l-5.6 3.2 1.1-6.2L3 9.7l6.2-.9L12 3z"/></svg></span><span>امکانات</span></a>
+      <a href="#support"><span class="n-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>حساب و تیکت</span></a>
+    </div>
+  </nav>
+  <script>
+    (function () {
+      const PASSWORDS = { admin: "Admin_1390a", owner: "Malek_1390m" };
+      const U_KEY = "am_players_v1";
+      const S_KEY = "am_active_player_v1";
+      const T_KEY = "am_private_tickets_v1";
+      const A_KEY = "am_admin_logs_v1";
+      const R_KEY = "am_staff_session_v1";
+
+      const c = document.getElementById("fx3d");
+      const ctx = c.getContext("2d");
+      if (ctx) {
+        let w = 0, h = 0, dpr = 1, t = 0, px = 0, py = 0;
+
+        const clouds = [
+          { x: 0.15, y: 0.2, r: 95, s: 0.00018 },
+          { x: 0.58, y: 0.15, r: 120, s: 0.00014 },
+          { x: 0.88, y: 0.29, r: 85, s: 0.00022 }
+        ];
+
+        const craft = [
+          { kind: "khorramshahr", x: 0.06, y: 0.72, vx: 0.0021, vy: -0.0009, hue: "#fb7185", trail: [] },
+          { kind: "f35",          x: 0.02, y: 0.24, vx: 0.0028, vy: 0.00025, hue: "#38bdf8", trail: [] },
+          { kind: "mq9",          x: 0.98, y: 0.34, vx: -0.0014, vy: 0.00035, hue: "#fde047", trail: [] },
+          { kind: "f35",          x: 1.02, y: 0.49, vx: -0.0024, vy: -0.0002, hue: "#34d399", trail: [] }
+        ];
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          w = innerWidth; h = innerHeight;
+          c.width = Math.floor(w * dpr); c.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawSkyAndForest() {
+          const sunX = w * 0.78 + px * 18;
+          const sunY = h * 0.16 + py * 10;
+          const sunGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 170);
+          sunGrad.addColorStop(0, "rgba(254,249,195,0.42)");
+          sunGrad.addColorStop(0.45, "rgba(125,211,252,0.14)");
+          sunGrad.addColorStop(1, "rgba(125,211,252,0)");
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath(); ctx.arc(sunX, sunY, 170, 0, Math.PI * 2); ctx.fill();
+
+          for (const cl of clouds) {
+            cl.x += cl.s;
+            if (cl.x > 1.2) cl.x = -0.2;
+            const cx = cl.x * w + px * 10;
+            const cy = cl.y * h + py * 6;
+            const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, cl.r);
+            g.addColorStop(0, "rgba(224,242,254,0.22)");
+            g.addColorStop(1, "rgba(224,242,254,0)");
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.ellipse(cx, cy, cl.r * 1.4, cl.r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+          }
+
+          const baseY = h * 0.84 + py * 8;
+          ctx.fillStyle = "rgba(8, 38, 38, 0.72)";
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          const step = 28;
+          for (let x = 0; x <= w + step; x += step) {
+            const ridge = Math.sin(x * 0.012 + t * 0.25) * 14 + Math.cos(x * 0.031) * 9;
+            ctx.lineTo(x, baseY - 22 - Math.abs(ridge));
+          }
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = "rgba(5, 24, 24, 0.92)";
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w + step; x += step) {
+            const tree = (x % 56 < 28 ? 16 : 7) + Math.sin(x * 0.05) * 4;
+            ctx.lineTo(x, baseY + 6 - tree);
+          }
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        }
+
+        function drawCraft(u) {
+          const sx = u.x * w + px * 14;
+          const sy = u.y * h + py * 10;
+          const ang = Math.atan2(u.vy * h, u.vx * w);
+
+          u.trail.push({ x: sx, y: sy });
+          if (u.trail.length > 26) u.trail.shift();
+
+          for (let i = 1; i < u.trail.length; i++) {
+            const a = u.trail[i - 1], b = u.trail[i];
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = i > u.trail.length * 0.65 ? u.hue : "rgba(226,232,240,0.45)";
+            ctx.globalAlpha = (i / u.trail.length) * 0.55;
+            ctx.lineWidth = u.kind === "khorramshahr" ? 4 : 2.2;
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 0.95;
+
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(ang);
+
+          if (u.kind === "khorramshahr") {
+            const body = ctx.createLinearGradient(-22, -7, 28, 7);
+            body.addColorStop(0, "#64748b");
+            body.addColorStop(0.55, "#f8fafc");
+            body.addColorStop(1, u.hue);
+            ctx.fillStyle = body;
+            ctx.beginPath();
+            ctx.moveTo(30, 0); ctx.lineTo(15, -6.5); ctx.lineTo(-18, -6.5);
+            ctx.lineTo(-25, -13); ctx.lineTo(-22, 0); ctx.lineTo(-25, 13);
+            ctx.lineTo(-18, 6.5); ctx.lineTo(15, 6.5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath(); ctx.arc(-28, 0, 6, 0, Math.PI * 2); ctx.fill();
+          } else if (u.kind === "f35") {
+            const hull = ctx.createLinearGradient(-24, -18, 30, 18);
+            hull.addColorStop(0, "#475569");
+            hull.addColorStop(0.6, "#cbd5e1");
+            hull.addColorStop(1, u.hue);
+            ctx.fillStyle = hull;
+            ctx.beginPath();
+            ctx.moveTo(32, 0); ctx.lineTo(8, -5.5); ctx.lineTo(-10, -21); ctx.lineTo(-19, -19);
+            ctx.lineTo(-14, -6); ctx.lineTo(-27, -14); ctx.lineTo(-23, 0);
+            ctx.lineTo(-27, 14); ctx.lineTo(-14, 6); ctx.lineTo(-19, 19);
+            ctx.lineTo(-10, 21); ctx.lineTo(8, 5.5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath(); ctx.ellipse(8, 0, 7.5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = "#cbd5e1";
+            ctx.beginPath();
+            ctx.moveTo(24, 0); ctx.lineTo(4, -3.2); ctx.lineTo(2, -28); ctx.lineTo(-4, -28);
+            ctx.lineTo(-6, -3.2); ctx.lineTo(-24, -2.5); ctx.lineTo(-32, -12);
+            ctx.lineTo(-35, 0); ctx.lineTo(-32, 12); ctx.lineTo(-24, 2.5);
+            ctx.lineTo(-6, 3.2); ctx.lineTo(-4, 28); ctx.lineTo(2, 28); ctx.lineTo(4, 3.2);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = u.hue; ctx.lineWidth = 1.6; ctx.stroke();
+          }
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+
+        let last = 0;
+        function frame(now) {
+          if (now - last >= 22) {
+            last = now; t += 0.02;
+            ctx.clearRect(0, 0, w, h);
+            drawSkyAndForest();
+            for (const u of craft) {
+              u.x += u.vx;
+              u.y += u.vy + Math.sin(t + u.x * 7) * 0.00032;
+              if (u.x < -0.16 || u.x > 1.16 || u.y < 0.1 || u.y > 0.78) {
+                u.x = u.vx > 0 ? -0.12 : 1.12;
+                u.y = 0.16 + Math.random() * 0.5;
+                u.trail = [];
+              }
+              drawCraft(u);
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+
+        addEventListener("resize", resize, { passive: true });
+        addEventListener("pointermove", (e) => {
+          px = (e.clientX / Math.max(1, innerWidth) - 0.5) * 2;
+          py = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
+        }, { passive: true });
+        resize(); requestAnimationFrame(frame);
+      }
+      const links = [...document.querySelectorAll(".nav a")];
+      const secs = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      addEventListener("scroll", () => {
+        const y = scrollY + 180;
+        let idx = 0;
+        secs.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+        links.forEach((a, i) => a.classList.toggle("active", i === idx));
+      }, { passive: true });
+
+      const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
+      const writeJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+      const normName = (s) => s.trim().replace(/\s+/g, " ").toLowerCase();
+      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function genPlayerCode(name, users) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "";
+        do {
+          let rnd = "";
+          for (let i = 0; i < 4; i++) rnd += chars[Math.floor(Math.random() * chars.length)];
+          code = `AM-${rnd}`;
+        } while (users.some((u) => u.code === code) || !name);
+        return code;
+      }
+
+      let authMode = "register";
+      const tabReg = document.getElementById("tabRegister");
+      const tabLog = document.getElementById("tabLogin");
+      const accForm = document.getElementById("accForm");
+      const accSubmit = document.getElementById("accSubmit");
+      const accErr = document.getElementById("accErr");
+      const authBox = document.getElementById("authBox");
+      const sessionBox = document.getElementById("sessionBox");
+      const sessName = document.getElementById("sessName");
+      const sessCode = document.getElementById("sessCode");
+      const tRef = document.getElementById("tRef");
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        tabReg.classList.toggle("active", mode === "register");
+        tabLog.classList.toggle("active", mode === "login");
+        accSubmit.textContent = mode === "register" ? "ساخت حساب و دریافت کد خودکار" : "ورود به حساب کاربری";
+        accErr.textContent = "";
+      }
+      tabReg?.addEventListener("click", () => setAuthMode("register"));
+      tabLog?.addEventListener("click", () => setAuthMode("login"));
+
+      function activePlayer() {
+        const code = sessionStorage.getItem(S_KEY) || "";
+        return readJson(U_KEY, []).find((u) => u.code === code) || null;
+      }
+
+      function renderPlayerSession() {
+        const p = activePlayer();
+        if (p) {
+          authBox.style.display = "none";
+          sessionBox.style.display = "flex";
+          sessName.textContent = p.name;
+          sessCode.textContent = p.code;
+          if (!tRef.value) tRef.value = p.code;
+        } else {
+          authBox.style.display = "block";
+          sessionBox.style.display = "none";
+        }
+      }
+
+      accForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        accErr.textContent = "";
+        const name = document.getElementById("accName").value.trim().replace(/\s+/g, " ");
+        const pass = document.getElementById("accPass").value;
+        if (name.split(" ").filter(Boolean).length < 3) {
+          accErr.textContent = "نام باید حداقل ۳ کلمه (فارسی یا انگلیسی) باشد.";
+          return;
+        }
+        if (pass.length < 4) {
+          accErr.textContent = "رمز عبور باید حداقل ۴ کاراکتر باشد.";
+          return;
+        }
+        const users = readJson(U_KEY, []);
+        if (authMode === "register") {
+          if (users.some((u) => normName(u.name) === normName(name))) {
+            accErr.textContent = "این نام قبلاً ثبت شده است؛ یک نام متفاوت انتخاب کن.";
+            return;
+          }
+          const user = { name, key: normName(name), pass, code: genPlayerCode(name, users) };
+          users.push(user);
+          writeJson(U_KEY, users);
+          sessionStorage.setItem(S_KEY, user.code);
+          accForm.reset();
+          renderAll();
+        } else {
+          const found = users.find((u) => u.key === normName(name) && u.pass === pass);
+          if (!found) {
+            accErr.textContent = "نام یا رمز عبور اشتباه است.";
+            return;
+          }
+          sessionStorage.setItem(S_KEY, found.code);
+          accForm.reset();
+          renderAll();
+        }
+      });
+
+      document.getElementById("copyCodeBtn")?.addEventListener("click", () => {
+        const p = activePlayer();
+        if (p && navigator.clipboard) navigator.clipboard.writeText(p.code).catch(() => {});
+      });
+      document.getElementById("logoutPlayerBtn")?.addEventListener("click", () => {
+        sessionStorage.removeItem(S_KEY);
+        tRef.value = "";
+        renderAll();
+      });
+
+      const ticketForm = document.getElementById("ticketForm");
+      const ticketList = document.getElementById("ticketList");
+      const tErr = document.getElementById("tErr");
+
+      ticketForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        tErr.textContent = "";
+        const p = activePlayer();
+        const ref = tRef.value.trim();
+        const cat = document.getElementById("tCat").value;
+        const msg = document.getElementById("tMsg").value.trim();
+
+        if (!p) { tErr.textContent = "ابتدا در بخش وب ثبت‌نام یا وارد حساب کاربری شو."; return; }
+        if (ref.toLowerCase() !== p.code.toLowerCase() && normName(ref) !== p.key) {
+          tErr.textContent = "نام یا کد واردشده با حساب فعال شما همخوانی ندارد.";
+          return;
+        }
+        if (msg.length < 4) { tErr.textContent = "متن تیکت را کمی کامل‌تر بنویس."; return; }
+
+        const tickets = readJson(T_KEY, []);
+        tickets.unshift({
+          id: "T-" + Date.now().toString(36).toUpperCase(),
+          ownerCode: p.code, ownerName: p.name, cat, msg,
+          status: "در انتظار پاسخ", reply: "", answeredBy: ""
+        });
+        writeJson(T_KEY, tickets.slice(0, 100));
+        document.getElementById("tMsg").value = "";
+        renderAll();
+      });
+
+      const staffPanel = document.getElementById("staffPanel");
+      const logoutStaffBtn = document.getElementById("logoutStaffBtn");
+      const authModal = document.getElementById("authModal");
+      const staffAuthForm = document.getElementById("staffAuthForm");
+      const staffTitle = document.getElementById("staffTitle");
+      const staffNameInp = document.getElementById("staffNameInp");
+      const staffPassInp = document.getElementById("staffPassInp");
+      const staffErr = document.getElementById("staffErr");
+      let pendingRole = "admin";
+
+      function getStaff() {
+        try { return JSON.parse(sessionStorage.getItem(R_KEY) || "null"); } catch { return null; }
+      }
+      function setStaff(obj) {
+        localStorage.removeItem(R_KEY);
+        if (obj) sessionStorage.setItem(R_KEY, JSON.stringify(obj));
+        else sessionStorage.removeItem(R_KEY);
+      }
+
+      function renderTickets() {
+        const staff = getStaff();
+        const player = activePlayer();
+        const tickets = readJson(T_KEY, []);
+        const visible = staff ? tickets : player ? tickets.filter((t) => t.ownerCode === player.code) : [];
+
+        if (!visible.length) {
+          ticketList.innerHTML = `<div class="ticket-item" style="color:var(--muted);">تیکت خصوصی‌ای برای نمایش نیست؛ تیکت‌ها فقط برای صاحب حساب و ادمین/مالک قابل دیدن هستند.</div>`;
+          return;
+        }
+
+        ticketList.innerHTML = visible.map((t) => `
+          <div class="ticket-item">
+            <div class="ticket-head">
+              <div class="ticket-user">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <strong>${esc(t.ownerName)}</strong>
+                <span class="code-pill">${esc(t.ownerCode)}</span>
+              </div>
+              <span style="color:#7dd3fc;font-size:.75rem;font-weight:800;">${esc(t.cat)} • ${esc(t.status)}</span>
+            </div>
+            <div style="line-height:1.8;color:#e6f4ff;">${esc(t.msg)}</div>
+            ${t.reply ? `
+              <div class="reply-box">
+                <div class="reply-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.4"><path d="M9 17l-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+                  <span>پاسخ رسمی (${esc(t.answeredBy || "مدیریت")})</span>
+                </div>
+                <div>${esc(t.reply)}</div>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+      }
+
+      function renderStaff() {
+        const staff = getStaff();
+        if (!staff) {
+          staffPanel.style.display = "none";
+          logoutStaffBtn.style.display = "none";
+          return;
+        }
+        staffPanel.style.display = "block";
+        logoutStaffBtn.style.display = "inline-flex";
+        const tickets = readJson(T_KEY, []);
+        const logs = readJson(A_KEY, []);
+        const roleLabel = staff.role === "owner" ? "مالک" : "ادمین";
+
+        staffPanel.innerHTML = `
+          <div style="font-weight:900;color:#fde68a;margin-bottom:10px;">پنل ${roleLabel} (${esc(staff.name)}) • پاسخ متنی الزامی است</div>
+          ${tickets.length ? tickets.map((t, i) => `
+            <div class="ticket-item" data-idx="${i}">
+              <div class="ticket-head">
+                <strong>${esc(t.ownerName)} <span class="code-pill">${esc(t.ownerCode)}</span></strong>
+                <span style="font-size:.75rem;color:#67e8f9;">${esc(t.status)}</span>
+              </div>
+              <div style="margin-bottom:8px;">${esc(t.msg)}</div>
+              <input class="inp r-inp" type="text" placeholder="پاسخ متنی اجباری..." value="${esc(t.reply || "")}" style="margin-bottom:8px;" />
+              <div class="err-msg r-err" style="min-height:0;margin-bottom:6px;"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="mini-btn act-reply" type="button">ثبت پاسخ اجباری</button>
+                ${staff.role === "owner" ? `<button class="mini-btn act-del" type="button" style="background:rgba(244,63,94,.38);">حذف تیکت</button>` : ""}
+              </div>
+            </div>
+          `).join("") : `<div style="color:var(--muted);font-size:.85rem;">تیکتی ثبت نشده است.</div>`}
+          ${staff.role === "owner" ? `
+            <div class="audit-box">
+              <div style="font-weight:900;color:#f3e8ff;margin-bottom:8px;">گزارش فعالیت ادمین‌ها</div>
+              ${logs.length ? logs.map((l) => `
+                <div style="font-size:.8rem;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+                  <strong>${esc(l.adminName)}</strong> به <strong>${esc(l.targetCode)}</strong> پاسخ داد: «${esc(l.reply)}»
+                </div>
+              `).join("") : `<div style="font-size:.8rem;color:var(--muted);">هنوز پاسخی ثبت نشده است.</div>`}
+            </div>
+          ` : ""}
+        `;
+
+        staffPanel.querySelectorAll(".ticket-item").forEach((el) => {
+          const idx = Number(el.dataset.idx);
+          const rInp = el.querySelector(".r-inp");
+          const rErr = el.querySelector(".r-err");
+          el.querySelector(".act-reply")?.addEventListener("click", () => {
+            const txt = rInp.value.trim();
+            if (!txt) { rErr.textContent = "بدون متن پاسخ امکان ثبت نیست."; return; }
+            const arr = readJson(T_KEY, []);
+            arr[idx].reply = txt;
+            arr[idx].status = "پاسخ داده‌شده";
+            arr[idx].answeredBy = `${roleLabel} • ${staff.name}`;
+            writeJson(T_KEY, arr);
+            const logs2 = readJson(A_KEY, []);
+            logs2.unshift({ adminName: `${roleLabel} (${staff.name})`, targetCode: arr[idx].ownerCode, reply: txt });
+            writeJson(A_KEY, logs2.slice(0, 80));
+            renderAll();
+          });
+          el.querySelector(".act-del")?.addEventListener("click", () => {
+            const arr = readJson(T_KEY, []);
+            arr.splice(idx, 1);
+            writeJson(T_KEY, arr);
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() { renderPlayerSession(); renderTickets(); renderStaff(); }
+
+      function openStaffModal(role) {
+        pendingRole = role;
+        staffTitle.textContent = role === "owner" ? "ورود به پنل مالک" : "ورود به پنل ادمین";
+        staffNameInp.style.display = role === "owner" ? "none" : "block";
+        staffNameInp.value = role === "owner" ? "مالک" : "";
+        staffPassInp.value = "";
+        staffErr.textContent = "";
+        authModal.classList.add("open");
+        staffPassInp.focus();
+      }
+
+      document.getElementById("openAdminBtn")?.addEventListener("click", () => openStaffModal("admin"));
+      document.getElementById("openOwnerBtn")?.addEventListener("click", () => openStaffModal("owner"));
+      document.getElementById("closeStaffBtn")?.addEventListener("click", () => authModal.classList.remove("open"));
+      logoutStaffBtn?.addEventListener("click", () => { setStaff(null); renderAll(); });
+
+      staffAuthForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (staffNameInp.value.trim() || (pendingRole === "owner" ? "مالک" : "ادمین"));
+        if (staffPassInp.value !== PASSWORDS[pendingRole]) {
+          staffErr.textContent = "رمز واردشده اشتباه است.";
+          return;
+        }
+        setStaff({ role: pendingRole, name });
+        authModal.classList.remove("open");
+        renderAll();
+      });
+      const playBtn = document.querySelector(".btn-play");
+      function syncGameLink() {
+        const p = activePlayer();
+        const base = "world-war-web (1).html";
+        if (!playBtn) return;
+        playBtn.target = "_self";
+        playBtn.removeAttribute("rel");
+        if (!p) {
+          playBtn.href = encodeURI(base);
+          localStorage.removeItem("am_game_player_v1");
+          return;
+        }
+        const payload = { code: p.code, name: p.name };
+        localStorage.setItem("am_game_player_v1", JSON.stringify(payload));
+        const q = new URLSearchParams(payload);
+        playBtn.href = `${encodeURI(base)}?${q.toString()}`;
+      }
+      const _origRenderAll = renderAll;
+      renderAll = function () { _origRenderAll(); syncGameLink(); };
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
